@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Document Search</title>
+<style>
+body { font-family: Arial; padding: 20px; }
+input { width: 100%; padding: 10px; font-size: 16px; }
+table { width: 100%; margin-top: 15px; border-collapse: collapse; }
+th, td { padding: 8px; border-bottom: 1px solid #ccc; }
+</style>
+</head>
+<body>
+
+<h2>Document Search</h2>
+<input type="text" id="search" placeholder="Search file name..." onkeyup="searchFiles()">
+
+<table id="fileTable">
+<tr><th>File Name</th><th>Category</th><th>Open</th></tr>
+</table>
+
+<script>
+const files = [
+ {name:"Road_Estimate_2024.pdf", cat:"Estimate", link:"https://drive.google.com/drive/folders/12Z6V5GNnWKBO_5BvZP1pWLyW8fIAnbOZ?usp=drive_link"},
+ {name:"Drawing_Patan_A1.dwg", cat:"Drawing", link:"https://drive.google.com/drive/folders/12Z6V5GNnWKBO_5BvZP1pWLyW8fIAnbOZ?usp=drive_link"}
+];
+
+function searchFiles() {
+ let input = document.getElementById("search").value.toLowerCase();
+ let table = document.getElementById("fileTable");
+ table.innerHTML = "<tr><th>File Name</th><th>Category</th><th>Open</th></tr>";
+
+ files.filter(f => f.name.toLowerCase().includes(input))
+ .forEach(f => {
+   table.innerHTML += `<tr>
+     <td>${f.name}</td>
+     <td>${f.cat}</td>
+     <td><a href="${f.link}" target="_blank">Open</a></td>
+   </tr>`;
+ });
+}
+</script>
+
+</body>
+</html>
